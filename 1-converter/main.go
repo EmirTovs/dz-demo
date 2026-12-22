@@ -4,14 +4,9 @@ import "fmt"
 
 
 func main() {
-	const USD float64 = 1
-	const EUR float64 = 1.5
-	const RUB float64 = 90
-	const ResultUSTToEUR = USD / EUR
-	const ResultUSTToRUB = USD / RUB
-	const ResultEURToRUB = EUR / RUB
+	const USDToEUR = 0.92
+	const USDToRUB = 90.0
+	const EURToRUB = USDToRUB / USDToEUR
 
-	fmt.Println("USD to EUR =", ResultUSTToEUR)
-	fmt.Println("USD to RUB =", ResultUSTToRUB)
-	fmt.Println("EUR to RUB =", ResultEURToRUB)
+	fmt.Println("EUR to RUB =", EURToRUB)
 }
