@@ -4,18 +4,19 @@ import "fmt"
 
 
 func main() {
-	currentVal()
-}
-
-func currentVal() {
 	const USDToEUR = 0.92
 	const USDToRUB = 90.0
 	const EURToRUB = USDToRUB / USDToEUR
 
 	fmt.Println("EUR to RUB =", EURToRUB)
-
+	getUserInput()
 }
 
-func fixVal(i float64, val1 float64, val2 float64) {
-	
+func getUserInput() float64 {
+	var amout float64
+	fmt.Print("Введите сумму: ")
+	fmt.Scan(&amout)
+	return amout
 }
+
+func calculate(amount float64, fromCurrency string, toCurrency string) { }
