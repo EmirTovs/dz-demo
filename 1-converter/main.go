@@ -1,13 +1,14 @@
 package main
 
 import (
-	"errors"
 	"fmt"
 )
 
-const USDToEUR = 0.92
-const USDToRUB = 90.0
-const EURToRUB = USDToRUB / USDToEUR
+var rates = map[string]float64{
+	"USD": 90.0,
+	"EUR": 90.0 / 0.92,
+	"RUB": 1.0,
+}
 
 func main() {
 	fmt.Println("=== КАЛЬКУЛЯТОР ВАЛЮТ ===")
@@ -51,7 +52,7 @@ func getCurrency(message string) string {
 		fmt.Print(message)
 		fmt.Scan(&currency)
 
-		if currency == "USD" || currency == "EUR" || currency == "RUB" {
+		if _, ok := rates[currency]; ok {
 			return currency
 		}
 
@@ -84,40 +85,17 @@ func getAmount() float64 {
 
 // Конвертация валют
 func calculate(amount float64, from string, to string) (float64, error) {
-	var result float64
-
-	switch from {
-	case "USD":
-		switch to {
-		case "EUR":
-			result = amount * USDToEUR
-		case "RUB":
-			result = amount * USDToRUB
-		}
-
-	case "EUR":
-		switch to {
-		case "USD":
-			result = amount / USDToEUR
-		case "RUB":
-			result = amount * EURToRUB
-		}
-
-	case "RUB":
-		switch to {
-		case "USD":
-			result = amount / USDToRUB
-		case "EUR":
-			result = amount / EURToRUB
-		}
-
-	default:
-		return 0, errors.New("неизвестная исходная валюта")
+	fromRate, ok := rates[from]
+	if !ok {
+		return 0, fmt.Errorf("неизвестная исходная валюта: %s", from)
 	}
 
-	if result == 0 {
-		return 0, errors.New("неизвестная целевая валюта")
+	toRate, ok := rates[to]
+	if !ok {
+		return 0, fmt.Errorf("неизвестная целевая валюта: %s", to)
 	}
+
+	result := amount * fromRate / toRate
 
 	return result, nil
 }
