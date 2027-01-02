@@ -14,7 +14,7 @@ func main() {
 	fmt.Println("=== КАЛЬКУЛЯТОР ВАЛЮТ ===")
 
 	// 1. Ввод исходной валюты
-	from := getCurrency("Введите исходную валюту (USD/EUR/RUB): ")
+	from := getCurrency("Введите исходную валюту (USD/EUR/RUB): ", &rates)
 
 	// 2. Ввод суммы
 	amount := getAmount()
@@ -23,7 +23,7 @@ func main() {
 	var to string
 
 	for {
-		to = getCurrency("Введите целевую валюту (USD/EUR/RUB): ")
+		to = getCurrency("Введите целевую валюту (USD/EUR/RUB): ", &rates)
 
 		if from != to {
 			break
@@ -33,7 +33,7 @@ func main() {
 	}
 
 	// 4. Расчет
-	result, err := calculate(amount, from, to)
+	result, err := calculate(amount, from, to, &rates)
 
 	if err != nil {
 		fmt.Println("Ошибка:", err)
@@ -45,14 +45,14 @@ func main() {
 }
 
 // Проверка и ввод валюты
-func getCurrency(message string) string {
+func getCurrency(message string, rates *map[string]float64) string {
 	for {
 		var currency string
 
 		fmt.Print(message)
 		fmt.Scan(&currency)
 
-		if _, ok := rates[currency]; ok {
+		if _, ok := (*rates)[currency]; ok {
 			return currency
 		}
 
@@ -84,13 +84,13 @@ func getAmount() float64 {
 }
 
 // Конвертация валют
-func calculate(amount float64, from string, to string) (float64, error) {
-	fromRate, ok := rates[from]
+func calculate(amount float64, from string, to string, rates *map[string]float64) (float64, error) {
+	fromRate, ok := (*rates)[from]
 	if !ok {
 		return 0, fmt.Errorf("неизвестная исходная валюта: %s", from)
 	}
 
-	toRate, ok := rates[to]
+	toRate, ok := (*rates)[to]
 	if !ok {
 		return 0, fmt.Errorf("неизвестная целевая валюта: %s", to)
 	}
